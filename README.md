@@ -47,3 +47,56 @@ npm install
 ```
 
 Esto modificará tu `package.json` con las versiones más recientes.
+
+<!-- docs:arquitectura -->
+
+---
+
+# Arquitectura del proyecto
+
+## Stack
+
+- TypeScript 7.0.2
+- Zod 4.4.3
+- AI SDK 7.0.59
+
+## Arquitectura
+
+- Cada patrón exporta una función `main`; `src/main.ts` invoca la deseada.
+- Proveedores intercambiables (Anthropic, Google, Groq, OpenAI, Ollama) vía AI SDK.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/patterns/` | 01–11: tool use, planning, reflection, ReAct, chaining, plan-and-execute, code-act, routing, orchestrator, parallelization, human-in-the-loop |
+| `src/actions/` | Llamada al modelo |
+| `src/helpers/` | Selección de modelo, tracer, colores |
+| `src/main.ts` | Elige qué patrón ejecutar |
+
+## Puesta en marcha
+
+```bash
+npm install
+cp .env.template .env   # completar valores
+npm run dev
+```
+
+### Variables de entorno
+
+Definidas a partir de `.env.template`:
+
+- `RAWG_API_KEY`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `npm run build` | `tsc` |
+| `npm start` | `node --env-file=.env dist/main.js` |
+| `npm run dev` | `tsx --env-file=.env src/main.ts` |
+| `npm run watch` | `tsx watch --env-file=.env src/main.ts` |
+
+## Notas
+
+- Se ejecuta con `--env-file=.env`: el archivo debe existir.
